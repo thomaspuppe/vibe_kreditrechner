@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kreditrechner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="container">
+        <h1>KREDITRECHNER</h1>
+
+        <div class="calculator">
+            <div class="input-group">
+                <label for="amount">KREDITSUMME (€)</label>
+                <input type="number" id="amount" value="100000" step="1000">
+            </div>
+
+            <div class="input-group">
+                <label for="interest">ZINSSATZ (%)</label>
+                <input type="number" id="interest" value="3.5" step="0.1">
+            </div>
+
+            <div class="input-group">
+                <label for="repayment">TILGUNG (%)</label>
+                <input type="number" id="repayment" value="2.0" step="0.1">
+            </div>
+
+            <div class="input-group">
+                <label for="extra">JÄHRLICHE SONDERTILGUNG (€)</label>
+                <input type="number" id="extra" value="0" step="1000">
+            </div>
+
+            <div class="output-group">
+                <label>MONATLICHE RATE</label>
+                <div id="monthly-rate" class="result">0.00 €</div>
+            </div>
+
+            <div class="output-group">
+                <label>GESAMTBETRAG (INKL. ZINSEN)</label>
+                <div id="total-amount" class="result">0.00 €</div>
+            </div>
+        </div>
+
+        <div class="graph-container">
+            <details>
+                <summary>
+                    <h2>ZINS & TILGUNG (JÄHRLICH)</h2>
+                </summary>
+                <div id="css-graph" class="css-graph">
+                    <!-- Bars will be added by JS -->
+                </div>
+            </details>
+        </div>
+
+        <div class="schedule-container">
+            <h2>TILGUNGSPLAN (JÄHRLICH)</h2>
+            <table id="schedule-table">
+                <thead>
+                    <tr>
+                        <th class="text-left">JAHR</th>
+                        <th class="text-right">RESTSCHULD</th>
+                        <th class="text-right">ZINSEN</th>
+                        <th class="text-right">TILGUNG</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Rows will be added by JS -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>

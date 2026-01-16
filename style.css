@@ -1,0 +1,196 @@
+:root {
+    --bg-color: #FFFFFF;
+    --text-color: #000000;
+    --border-color: #000000;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: monospace;
+    /* System monospace stack */
+    margin: 0;
+    padding: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    border: 2px solid var(--border-color);
+    padding: 2rem;
+}
+
+h1 {
+    margin-top: 0;
+    margin-bottom: 2rem;
+    text-align: center;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.calculator {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+label {
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+input {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    padding: 1rem;
+    font-family: inherit;
+    font-size: 1.2rem;
+    outline: none;
+    width: 100%;
+    border-radius: 0;
+    /* Ensure no rounding */
+    -webkit-appearance: none;
+    /* Remove default styling on iOS */
+}
+
+input:focus {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+}
+
+.output-group {
+    margin-top: 2rem;
+    border-top: 2px solid var(--border-color);
+    padding-top: 2rem;
+    text-align: center;
+}
+
+.result {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-top: 1rem;
+}
+
+.graph-container {
+    margin-top: 4rem;
+    border-top: 2px solid var(--border-color);
+    padding-top: 2rem;
+}
+
+.css-graph {
+    display: flex;
+    align-items: flex-end;
+    height: 300px;
+    /* Taller for better visibility */
+    border-left: 2px solid var(--border-color);
+    border-bottom: 2px solid var(--border-color);
+    padding: 0 1rem;
+    gap: 4px;
+    /* Slightly wider gap */
+}
+
+.bar {
+    display: flex;
+    flex-direction: column-reverse;
+    /* Stack from bottom */
+    flex: 1;
+    position: relative;
+    height: 100%;
+    /* Container is full height, but children define visual height */
+    justify-content: flex-end;
+    /* Align bars to bottom */
+}
+
+.bar-part {
+    width: 100%;
+    transition: height 0.3s ease;
+}
+
+.bar-repayment {
+    background-color: var(--text-color);
+}
+
+.bar-interest {
+    /* Diagonal stripes pattern using linear-gradient */
+    background: repeating-linear-gradient(45deg,
+            var(--text-color),
+            var(--text-color) 2px,
+            var(--bg-color) 2px,
+            var(--bg-color) 6px);
+    border: 1px solid var(--text-color);
+    /* Add border to make it distinct */
+    border-bottom: none;
+}
+
+.bar:hover::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    padding: 0.5rem;
+    font-size: 0.8rem;
+    white-space: pre;
+    /* Allow newlines */
+    margin-bottom: 5px;
+    z-index: 10;
+    text-align: center;
+}
+
+.schedule-container {
+    margin-top: 4rem;
+    border-top: 2px solid var(--border-color);
+    padding-top: 2rem;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+}
+
+th,
+td {
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.text-left {
+    text-align: left;
+}
