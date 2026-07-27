@@ -75,6 +75,47 @@ input:focus {
     color: var(--bg-color);
 }
 
+.calc-link {
+    color: inherit;
+    font-size: 0.8rem;
+    font-weight: normal;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.calc-link:hover {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+}
+
+.calc-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    border: 1px dashed var(--border-color);
+    padding: 1.5rem;
+}
+
+.calc-panel[hidden] {
+    display: none;
+}
+
+.calc-costs {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    text-transform: uppercase;
+    font-weight: bold;
+    border-top: 1px solid var(--border-color);
+    padding-top: 1rem;
+}
+
+input[readonly] {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
 .output-group {
     margin-top: 2rem;
     border-top: 2px solid var(--border-color);

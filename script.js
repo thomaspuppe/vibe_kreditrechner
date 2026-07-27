@@ -187,6 +187,49 @@ function calculateSchedule(initialAmount, interestRate, monthlyRate, annualExtra
     renderCssGraph(scheduleData);
 }
 
+// Kaufnebenkosten (Berlin, hardcoded):
+// Makler 3,57% + Notar 1,5% + Grunderwerbsteuer 6% = 11,07%
+const KAUFNEBENKOSTEN_SATZ = (3.57 + 1.5 + 6) / 100;
+
+function calculateKreditsumme() {
+    const purchase = parseFloat(document.getElementById('purchase').value) || 0;
+    const modernization = parseFloat(document.getElementById('modernization').value) || 0;
+    const equity = parseFloat(document.getElementById('equity').value) || 0;
+
+    const closingCosts = purchase * KAUFNEBENKOSTEN_SATZ;
+    document.getElementById('closing-costs').textContent = formatCurrency(closingCosts);
+
+    const kreditsumme = purchase + closingCosts + modernization - equity;
+    document.getElementById('amount').value = Math.round(kreditsumme);
+
+    calculate();
+}
+
+function toggleCalcPanel(event) {
+    event.preventDefault();
+
+    const link = document.getElementById('toggle-calc');
+    const panel = document.getElementById('calc-panel');
+    const amountInput = document.getElementById('amount');
+
+    if (panel.hidden) {
+        // Aufklappen: Kreditsumme ist nicht manuell editierbar, sondern
+        // wird berechnet, sobald Werte eingegeben werden.
+        panel.hidden = false;
+        link.textContent = '[ schließen ]';
+        amountInput.readOnly = true;
+    } else {
+        // Zuklappen: Eingaben löschen, Kreditsumme bleibt stehen und ist wieder editierbar
+        panel.hidden = true;
+        link.textContent = '[ berechnen ]';
+        amountInput.readOnly = false;
+        document.getElementById('purchase').value = '';
+        document.getElementById('modernization').value = '';
+        document.getElementById('equity').value = '';
+        document.getElementById('closing-costs').textContent = formatCurrency(0);
+    }
+}
+
 function formatCurrency(value) {
     return value.toLocaleString('de-DE', {
         style: 'currency',
@@ -198,10 +241,15 @@ function formatCurrency(value) {
 
 // Add event listeners
 document.addEventListener('DOMContentLoaded', () => {
-    const inputs = document.querySelectorAll('input');
-    inputs.forEach(input => {
-        input.addEventListener('input', calculate);
+    ['amount', 'interest', 'repayment', 'extra'].forEach(id => {
+        document.getElementById(id).addEventListener('input', calculate);
     });
+
+    ['purchase', 'modernization', 'equity'].forEach(id => {
+        document.getElementById(id).addEventListener('input', calculateKreditsumme);
+    });
+
+    document.getElementById('toggle-calc').addEventListener('click', toggleCalcPanel);
 
     // Initial calculation
     calculate();

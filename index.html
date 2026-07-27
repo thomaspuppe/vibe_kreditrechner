@@ -14,8 +14,30 @@
 
         <div class="calculator">
             <div class="input-group">
-                <label for="amount">KREDITSUMME (€)</label>
+                <label for="amount">KREDITSUMME (€) <a href="#" id="toggle-calc" class="calc-link">[ berechnen ]</a></label>
                 <input type="number" id="amount" value="100000" step="1000">
+            </div>
+
+            <div class="calc-panel" id="calc-panel" hidden>
+                <div class="input-group">
+                    <label for="purchase">KAUFSUMME (€)</label>
+                    <input type="number" id="purchase" step="1000">
+                </div>
+
+                <div class="input-group">
+                    <label for="modernization">MODERNISIERUNG (€)</label>
+                    <input type="number" id="modernization" step="1000">
+                </div>
+
+                <div class="input-group">
+                    <label for="equity">EIGENKAPITAL (€)</label>
+                    <input type="number" id="equity" step="1000">
+                </div>
+
+                <div class="calc-costs">
+                    <span>KAUFNEBENKOSTEN (11,07%)</span>
+                    <span id="closing-costs">0,00 €</span>
+                </div>
             </div>
 
             <div class="input-group">
